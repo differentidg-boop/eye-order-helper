@@ -60,7 +60,7 @@ def main(src, wl_path, out):
         ov = json.load(open(ov_path, encoding='utf-8'))
         for num in ov.get('exclude', {}): rows.pop(num, None)
         for r in ov.get('add', []):
-            rows.setdefault(r[3], list(r))
+            rows.setdefault(r[3] or 'NEW:' + r[0], list(r))  # 沒有客代的新客戶用名稱當鍵
         for num, fix in ov.get('patch', {}).items():
             if num in rows:
                 if 'area' in fix: rows[num][1] = fix['area']
